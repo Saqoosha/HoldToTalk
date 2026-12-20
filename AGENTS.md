@@ -9,3 +9,4 @@ macOS menu bar app. Passes the microphone to a virtual microphone only while a k
 - `KeyMonitor` is a listen-only event tap. Password fields hide key events from it, so it also polls the modifier state while the key is down
 - Needs Microphone and Input Monitoring permission
 - "Use as System Input" changes the system default input and restores it on quit, or on the next launch after a crash
+- Audio path, gate timing, key detection and troubleshooting: `docs/how-it-works.md`. Update it when those change
