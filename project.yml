@@ -1,0 +1,55 @@
+name: HoldToTalk
+options:
+  bundleIdPrefix: sh.saqoo
+  deploymentTarget:
+    macOS: "15.0"
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    DEVELOPMENT_TEAM: VCFY2GFR89
+
+targets:
+  HoldToTalk:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/HoldToTalk
+    info:
+      path: build/Info.plist
+      properties:
+        LSUIElement: true
+        NSMicrophoneUsageDescription: HoldToTalk passes your microphone to the virtual microphone while you hold the key.
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    entitlements:
+      path: build/HoldToTalk.entitlements
+      properties:
+        com.apple.security.device.audio-input: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: sh.saqoo.HoldToTalk
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_STYLE: Automatic
+      configs:
+        Release:
+          CODE_SIGN_STYLE: Manual
+          CODE_SIGN_IDENTITY: Developer ID Application
+          CODE_SIGN_INJECT_BASE_ENTITLEMENTS: NO
+          OTHER_CODE_SIGN_FLAGS: --timestamp
+
+schemes:
+  HoldToTalk:
+    build:
+      targets:
+        HoldToTalk: all
+    run:
+      config: Debug
+  HoldToTalk Release:
+    build:
+      targets:
+        HoldToTalk: all
+    run:
+      config: Release
