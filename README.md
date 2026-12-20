@@ -6,17 +6,13 @@ It was made for voice mode in Claude Desktop, which listens all the time and som
 
 ## Requirements
 
-- macOS 15 or later
+- macOS 15 or later. The download is for Apple silicon; on an Intel Mac, build from source
 - [BlackHole 2ch](https://github.com/ExistentialAudio/BlackHole), used as the virtual microphone: `brew install blackhole-2ch`
-- To build: Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
 
-## Build
+## Install
 
-1. Run `xcodegen generate`.
-2. Open `HoldToTalk.xcodeproj`.
-3. Run the `HoldToTalk` scheme.
-
-The `HoldToTalk Release` scheme signs with a Developer ID certificate. To build with your own account, change `DEVELOPMENT_TEAM` in `project.yml`.
+1. Install BlackHole 2ch.
+2. Download the zip from [Releases](https://github.com/Saqoosha/HoldToTalk/releases/latest), unzip it and move `HoldToTalk.app` to Applications.
 
 ## Set up
 
@@ -44,3 +40,15 @@ The menu bar icon shows a filled microphone while your voice is passing through,
 - Typing a capital letter with the talk key also opens the microphone for a moment.
 
 [How it works](docs/how-it-works.md) covers the audio path, key detection and troubleshooting.
+
+## Build from source
+
+You need Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`).
+
+1. Change `DEVELOPMENT_TEAM` in `project.yml` to your own team.
+2. Run `xcodegen generate`.
+3. Open `HoldToTalk.xcodeproj` and run the `HoldToTalk` scheme.
+
+## License
+
+[MIT](LICENSE)
