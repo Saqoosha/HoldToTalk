@@ -6,8 +6,8 @@ options:
 
 settings:
   base:
-    MARKETING_VERSION: "0.2.0"
-    CURRENT_PROJECT_VERSION: "2"
+    MARKETING_VERSION: "0.3.0"
+    CURRENT_PROJECT_VERSION: "3"
     SWIFT_VERSION: "6.0"
     DEVELOPMENT_TEAM: VCFY2GFR89
 
@@ -17,21 +17,34 @@ targets:
     platform: macOS
     sources:
       - Sources/HoldToTalk
+      - path: Vendor/speaker.onnx
+        buildPhase: resources
+      - path: Resources/Gaze.mlpackage
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
     info:
       path: build/Info.plist
       properties:
         LSUIElement: true
         NSMicrophoneUsageDescription: HoldToTalk passes your microphone to the virtual microphone while you hold the key.
+        NSCameraUsageDescription: HoldToTalk uses the camera to tell whether you face the screen. Images are not stored or sent anywhere.
+        NSAudioCaptureUsageDescription: HoldToTalk listens to what your Mac plays so it can remove it from your microphone. Nothing is recorded.
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
     entitlements:
       path: build/HoldToTalk.entitlements
       properties:
         com.apple.security.device.audio-input: true
+        com.apple.security.device.camera: true
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: sh.saqoo.HoldToTalk
         ENABLE_HARDENED_RUNTIME: YES
+        ARCHS: arm64
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/HoldToTalk/Bridging-Header.h
+        HEADER_SEARCH_PATHS: $(SRCROOT)/Vendor $(SRCROOT)/Vendor/speexdsp/include
+        LIBRARY_SEARCH_PATHS: $(SRCROOT)/Vendor/lib
+        OTHER_LDFLAGS: -lspeexecho -lsherpa-onnx-c-api -lsherpa-onnx-core -lkaldi-native-fbank-core -lkaldi-native-io-core -lkaldi-decoder-core -lsherpa-onnx-kaldifst-core -lkaldi-hmm-gmm-core -lsherpa-onnx-fstfar -lsherpa-onnx-fstlookahead -lsherpa-onnx-fstngram -lsherpa-onnx-fst -lkissfft-float -lssentencepiece_core -lutf8proc -lonnxruntime -lc++
         CODE_SIGN_STYLE: Automatic
       configs:
         Release:
