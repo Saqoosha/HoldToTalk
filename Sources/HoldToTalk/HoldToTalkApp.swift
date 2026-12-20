@@ -14,7 +14,7 @@ struct HoldToTalkApp: App {
 
     private var icon: String {
         if delegate.model.problem != nil { return "exclamationmark.triangle" }
-        return delegate.model.isTalking ? "mic.fill" : "mic.slash"
+        return delegate.model.isOpen ? "mic.fill" : "mic.slash"
     }
 }
 
@@ -34,9 +34,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 private struct MenuContent: View {
     @Bindable var model: AppModel
 
+    private var status: String {
+        model.isPushToTalk ? "Hold \(model.key.label) to talk" : "Microphone always on"
+    }
+
     var body: some View {
-        Text(model.problem ?? "Hold \(model.key.label) to talk")
+        Text(model.problem ?? status)
         Divider()
+        Toggle("Push to Talk", isOn: $model.isPushToTalk)
         Picker("Key", selection: $model.key) {
             ForEach(TalkKey.allCases) { Text($0.label).tag($0) }
         }

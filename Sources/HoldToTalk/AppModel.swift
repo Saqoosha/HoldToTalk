@@ -7,10 +7,18 @@ import os
 
 @MainActor @Observable
 final class AppModel {
-    private(set) var isTalking = false
+    private var isKeyDown = false
+    var isOpen: Bool { isKeyDown || !isPushToTalk }
     private(set) var problem: String?
     private(set) var microphones: [AudioDevice] = []
 
+    /// Off means the microphone always passes through, like a normal one.
+    var isPushToTalk: Bool {
+        didSet {
+            defaults.set(isPushToTalk, forKey: "pushToTalk")
+            updateGate()
+        }
+    }
     var key: TalkKey {
         didSet {
             defaults.set(key.rawValue, forKey: "key")
@@ -42,6 +50,7 @@ final class AppModel {
     @ObservationIgnored private var audioProblem: String?
 
     init() {
+        isPushToTalk = defaults.object(forKey: "pushToTalk") as? Bool ?? true
         key = TalkKey(rawValue: defaults.string(forKey: "key") ?? "") ?? .rightShift
         takesOverDefaultInput = defaults.bool(forKey: "takesOverDefaultInput")
         let microphones = AudioDevices.microphones()
@@ -53,11 +62,11 @@ final class AppModel {
 
     func start() async {
         let monitor = KeyMonitor(key: key) { [weak self] down in
-            self?.gate.setPressed(down)
-            self?.isTalking = down
-            self?.log.info("gate \(down ? "open" : "closed", privacy: .public)")
+            self?.isKeyDown = down
+            self?.updateGate()
         }
         self.monitor = monitor
+        updateGate()
 
         guard await AVCaptureDevice.requestAccess(for: .audio) else {
             problem = "Allow Microphone in System Settings › Privacy & Security, then reopen"
@@ -73,6 +82,11 @@ final class AppModel {
         }
         problem = audioProblem
         log.info("watching \(self.key.rawValue, privacy: .public)")
+    }
+
+    private func updateGate() {
+        gate.setPressed(isOpen)
+        log.info("gate \(self.isOpen ? "open" : "closed", privacy: .public)")
     }
 
     func stop() {

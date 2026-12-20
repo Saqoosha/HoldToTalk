@@ -26,6 +26,7 @@ If the app has no microphone setting, turn on **Use as System Input** in the Hol
 
 | Item | What it does |
 |---|---|
+| Push to Talk | On by default. Turn it off and your voice always passes through, like a normal microphone, so you don't have to change the microphone in the other app |
 | Key | Right Shift (default), Right Option, Right Command or Either Shift |
 | Microphone | The microphone to pass through |
 | Use as System Input | Makes BlackHole the system's default input while HoldToTalk runs. Every app that uses the default input then becomes push-to-talk. Quitting restores your microphone |
@@ -35,7 +36,7 @@ The menu bar icon shows a filled microphone while your voice is passing through,
 
 ## Good to know
 
-- The orange microphone indicator stays on while HoldToTalk runs. The microphone is always read, so the start of your first word isn't lost. While the key is up, only silence is passed on.
+- The orange microphone indicator stays on while HoldToTalk runs. The microphone is always read, so the start of your first word isn't lost. While the key is up, only silence is passed on, unless Push to Talk is off.
 - HoldToTalk does not record audio, save it or send it over the network.
 - Typing a capital letter with the talk key also opens the microphone for a moment.
 
